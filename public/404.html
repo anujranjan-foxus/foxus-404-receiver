@@ -4,19 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DEAD AIR // 404.0 — FOXUS-404</title>
-  <meta name="description" content="Dead Air carrier receiver. The transmitter stayed energized after midnight lockup." />
-  
+  <meta name="description" content="FOXUS-404 coastal station carrier. The frequency you dialed signed off after its final broadcast." />
+
+  <!-- Preconnect & Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Root-relative styles for clean nested route loading -->
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <!-- Analog Procedural Static Grain & CRT Scanline Vignette -->
+  <!-- Analog Procedural Static Grain Canvas & Subtle CRT Scanlines -->
   <canvas id="noise-canvas" aria-hidden="true"></canvas>
   <div class="crt-vignette" aria-hidden="true"></div>
 
-  <!-- STATION HEADER -->
+  <!-- TOP CALLSIGN & ROUTE HEADER -->
   <header class="station-header">
     <div class="header-inner">
       <div class="callsign-group">
@@ -36,7 +39,7 @@
   <!-- MAIN CHASSIS CONSOLE -->
   <main class="console-wrapper">
     <div class="rack-chassis" id="rack-chassis">
-      <!-- Machine Screw Faceplate Accents -->
+      <!-- Hardware Machine Screws -->
       <div class="screw screw-tl" aria-hidden="true"></div>
       <div class="screw screw-tr" aria-hidden="true"></div>
       <div class="screw screw-bl" aria-hidden="true"></div>
@@ -47,43 +50,43 @@
         <div style="display: flex; align-items: center; gap: 0.65rem;">
           <span class="rec-badge">
             <span class="rec-pulse-dot" aria-hidden="true"></span>
-            REC
+            CARRIER
           </span>
           <span class="live-path-readout" id="missing-path-readout">/missing-route</span>
         </div>
         <div class="chassis-meta">
-          <span>CHASSIS: MK-IV RACK</span>
-          <span style="color: var(--color-bezel-light);">|</span>
-          <span>BAND: FM 88.0–108.0 MHz</span>
+          <span>COASTAL RELAY MK-IV</span>
+          <span style="color: var(--color-bezel-subtle);">|</span>
+          <span>FM 88.0–108.0 MHz</span>
         </div>
       </div>
 
-      <!-- Main Two-Column Receiver Grid -->
+      <!-- Two-Column Receiver Console -->
       <div class="chassis-grid">
-        <!-- LEFT: Broadcast Receiver Column -->
-        <section class="receiver-main" aria-label="Broadcast Tuner Cabinet">
-          <!-- 404 Headline & Lore -->
+        <!-- LEFT: Analog Tuner Cabinet -->
+        <section class="receiver-main" aria-label="Analog Tuner Cabinet">
+          <!-- 404 Headline & Station Narrative -->
           <div class="station-intro">
             <div class="huge-404-tag">404</div>
             <div class="intro-text">
               <h1>
-                <span>DEAD AIR // 404.0</span>
-                <span class="status-chip">UNRESOLVED</span>
+                <span>FREQUENCY DRIFT</span>
+                <span class="status-chip">CARRIER UNLOCKED</span>
               </h1>
               <p>
-                The transmitter stayed energized after the midnight lockup. Dead air carries capstan flutter and room tone. The studio clock is still ticking, but the sweep second hand is running backward.
+                The coastal transmitter signed off after its final broadcast. The frequency you tuned to is no longer on the air—only unmodulated carrier tone and sea mist across the transmission line.
               </p>
             </div>
           </div>
 
-          <!-- Receiver Cabinet Hardware Unit -->
+          <!-- Receiver Cabinet Faceplate -->
           <div class="receiver-cabinet">
-            <!-- Frequency Readout & Fine-Tuning Step Controls -->
+            <!-- Frequency Readout & Fine Tuning Step Buttons -->
             <div class="receiver-controls-bar">
               <div class="frequency-display">
                 <span class="freq-digits tabular-nums" id="freq-readout" data-tuner-readout>94.4</span>
                 <span class="freq-unit">MHz FM</span>
-                <span class="carrier-chip" id="carrier-lock-status">CARRIER: ACTIVE</span>
+                <span class="carrier-chip" id="carrier-lock-status">CARRIER: 94.4 MHz</span>
               </div>
               <div class="fine-tune-group">
                 <span class="fine-tune-label">FINE TUNE</span>
@@ -92,18 +95,17 @@
               </div>
             </div>
 
-            <!-- Glass Tuning Dial & Tactile Rotary Knob Combo -->
+            <!-- Horizontal Glass Scale + Tactile Rotary Dial -->
             <div class="tuning-dial-row">
-              <!-- Glass Frequency Scale -->
+              <!-- Worn Glass Frequency Scale -->
               <div class="glass-scale-wrapper">
                 <div class="glass-scale-container" id="glass-scale-container">
-                  <div class="glass-glare" aria-hidden="true"></div>
-                  <div class="crt-tint-layer" id="crt-tint-layer" aria-hidden="true"></div>
+                  <div class="worn-dial-surface" aria-hidden="true"></div>
 
-                  <!-- Frequency Scale SVG Ticks -->
+                  <!-- Frequency Scale SVG with worn tick marks -->
                   <svg class="scale-svg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
-                    <g opacity="0.38" stroke="currentColor" stroke-width="1">
-                      <line x1="0" y1="10" x2="0" y2="40"></line>
+                    <g opacity="0.35" stroke="currentColor" stroke-width="1">
+                      <line x1="0" y1="12" x2="0" y2="40"></line>
                       <line x1="20" y1="26" x2="20" y2="40"></line>
                       <line x1="40" y1="18" x2="40" y2="40"></line>
                       <line x1="60" y1="26" x2="60" y2="40"></line>
@@ -113,7 +115,7 @@
                       <line x1="140" y1="26" x2="140" y2="40"></line>
                       <line x1="160" y1="18" x2="160" y2="40"></line>
                       <line x1="180" y1="26" x2="180" y2="40"></line>
-                      <line x1="200" y1="10" x2="200" y2="40"></line>
+                      <line x1="200" y1="12" x2="200" y2="40"></line>
                       <line x1="220" y1="26" x2="220" y2="40"></line>
                       <line x1="240" y1="18" x2="240" y2="40"></line>
                       <line x1="260" y1="26" x2="260" y2="40"></line>
@@ -123,28 +125,28 @@
                       <line x1="340" y1="26" x2="340" y2="40"></line>
                       <line x1="360" y1="18" x2="360" y2="40"></line>
                       <line x1="380" y1="26" x2="380" y2="40"></line>
-                      <line x1="400" y1="10" x2="400" y2="40"></line>
+                      <line x1="400" y1="12" x2="400" y2="40"></line>
                     </g>
-                    <!-- 94.4 MHz Marker -->
-                    <line x1="128" y1="6" x2="128" y2="24" stroke="#d92b2b" stroke-width="1" stroke-dasharray="2 2" opacity="0.65"></line>
-                    <circle cx="128" cy="6" r="2" fill="#d92b2b"></circle>
-                    <!-- 101.3 MHz Ghost Marker -->
-                    <line x1="266" y1="6" x2="266" y2="38" stroke="#7fd0ff" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.75"></line>
-                    <circle cx="266" cy="6" r="2" fill="#7fd0ff"></circle>
+                    <!-- 94.4 MHz Operator Sign-Off Mark -->
+                    <line x1="128" y1="6" x2="128" y2="24" stroke="#ff5c61" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.75"></line>
+                    <circle cx="128" cy="6" r="2" fill="#ff5c61"></circle>
+                    <!-- 101.3 MHz Phosphor Green Lock Mark -->
+                    <line x1="266" y1="6" x2="266" y2="38" stroke="#9dff7a" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.85"></line>
+                    <circle cx="266" cy="6" r="2" fill="#9dff7a"></circle>
                   </svg>
 
-                  <!-- Active Glowing Red Needle -->
+                  <!-- Active Tuning Needle -->
                   <div class="tuner-needle" id="tuner-needle" style="left: 32%;"></div>
                 </div>
 
-                <!-- Frequency Range Slider Input -->
+                <!-- Frequency Range Slider -->
                 <input type="range" class="freq-slider" id="freq-slider" min="88.0" max="108.0" step="0.1" value="94.4" aria-label="FM receiver frequency tuner in Megahertz" />
 
                 <!-- Scale Frequency Legend -->
                 <div class="scale-markers">
                   <span>88.0</span>
-                  <span style="color: var(--color-bone);">94.4</span>
-                  <span class="marker-target">101.3 <span class="marker-target-dot" aria-hidden="true"></span></span>
+                  <span class="marker-highlight-red">94.4 <span style="font-size: 9px; opacity: 0.8;">[LOG]</span></span>
+                  <span class="marker-highlight-phosphor">101.3 <span class="marker-dot-phosphor" aria-hidden="true"></span></span>
                   <span>108.0</span>
                 </div>
               </div>
@@ -154,9 +156,9 @@
                 <span class="rotary-title">VFO ROTARY</span>
                 <div class="rotary-knob-wrapper" id="rotary-knob-wrapper" title="Drag, click, or use arrow keys to tune">
                   <div class="rotary-knurled-rim">
-                    <button type="button" class="rotary-dial-face" id="rotary-knob" role="slider" aria-label="Rotary tuning dial. Drag, click, or use arrow keys to tune frequency" aria-valuemin="88.0" aria-valuemax="108.0" aria-valuenow="94.4" aria-valuetext="94.4 MHz" style="transform: rotate(115.2deg);">
+                    <button type="button" class="rotary-dial-face" id="rotary-knob" role="slider" aria-label="Rotary tuning dial. Drag, click, or use keyboard arrow keys to tune frequency" aria-valuemin="88.0" aria-valuemax="108.0" aria-valuenow="94.4" aria-valuetext="94.4 MHz" style="transform: rotate(115.2deg);">
                       <div class="dial-center-cap"></div>
-                      <div class="dial-pip"></div>
+                      <div class="dial-pip" id="dial-pip"></div>
                     </button>
                   </div>
                 </div>
@@ -167,69 +169,58 @@
               </div>
             </div>
 
-            <!-- Recovered Live Fragment Box -->
+            <!-- Recovered Live Fragment Box: The Night Operator's Last Log -->
             <div class="fragment-box" id="fragment-box">
               <div class="fragment-header">
-                <span>RECOVERED FRAGMENT // DEMODULATOR</span>
-                <span>CH-1 AUD</span>
+                <span>RECOVERED LOG // SUB-BAND RECEIVER</span>
+                <span id="fragment-source-tag">RELAY 94.4 MHz</span>
               </div>
               <p class="fragment-text" id="fragment-output" aria-live="polite">
-                “...tape transport humming with no reel mounted. Capstan motor running hot at 94.4 MHz. Audio log sign-off logged at 03:41 AM, three hours ahead of current time...”
+                “...03:41 AM. Tower beacons steady against the fog. Transmitter shed temperature 41°F. If you are hearing this, the night engineer has signed off. The carrier will drift until morning power down...”
               </p>
             </div>
           </div>
         </section>
 
-        <!-- RIGHT: Rack Telemetry, Recovery & Notes Column -->
-        <aside class="rack-sidebar" aria-label="Signal Telemetry and Recovery Controls">
-          <!-- Signal Recovery & Return Links -->
+        <!-- RIGHT: Narrative & Station Recovery Column -->
+        <aside class="rack-sidebar" aria-label="Station Narrative and Recovery Controls">
           <div class="sidebar-section">
             <div class="section-head">
-              <span>SIGNAL RECOVERY</span>
+              <span>STATION RECOVERY</span>
               <span class="section-dot" aria-hidden="true"></span>
             </div>
-            <div class="action-stack">
-              <!-- Route recovery button strictly to station home (/) -->
-              <a href="/" class="btn-primary-recovery">
-                <span>RETURN TO STATION HOME</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href="/" class="btn-secondary-action">
-                <span>RE-LOCK CARRIER ROOT</span>
-                <span aria-hidden="true">↺</span>
-              </a>
+
+            <!-- Plain-spoken explanation & prominent direct link to / -->
+            <div class="story-narrative-card">
+              <h3>FILE 04-A // UNMAPPED FREQUENCY</h3>
+              <p>
+                You dialed a path that is no longer listed in the station schedule. The receiver could not establish a carrier lock for this route.
+              </p>
+              <p style="color: var(--color-bone-soft); font-size: 12.5px;">
+                Leave the dead air and reconnect with active broadcast nodes at station root.
+              </p>
             </div>
 
-            <!-- Diagnostics Panel -->
-            <div class="diagnostics-panel">
-              <div class="diag-row">
-                <span>SIGNAL SNR:</span>
-                <span class="diag-val" id="stat-snr">-03.1 dB</span>
-              </div>
-              <div class="diag-row">
-                <span>DEMODULATION:</span>
-                <span class="diag-val" id="stat-demod">WFM / MONO</span>
-              </div>
-              <div class="diag-row">
-                <span>SUBSURFACE NOISE:</span>
-                <span class="diag-val alert" id="stat-subsurface">DETECTED</span>
-              </div>
-            </div>
+            <!-- Prominent, reliable Return to Station Home button -->
+            <a href="/" class="btn-primary-return" id="return-home-btn">
+              <span>RETURN TO STATION HOME</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
 
-          <!-- Note in the Static Logging Section -->
-          <div class="note-logging-box">
+          <!-- 1-Line Minimal Persistent Static Note Form -->
+          <div class="static-note-box">
             <form id="static-note-form">
-              <label class="note-label" for="static-note-input">Leave a note in the static</label>
-              <div class="note-input-row" style="margin-top: 0.35rem;">
-                <input type="text" class="note-input" id="static-note-input" maxlength="80" placeholder="Log message to tape..." autocomplete="off" />
-                <button type="submit" class="note-submit-btn">LOG</button>
+              <label class="static-note-label" for="static-note-input">Leave a note in the static</label>
+              <div class="static-note-row" style="margin-top: 0.35rem;">
+                <input type="text" class="static-note-input" id="static-note-input" maxlength="80" placeholder="Log transmission to tape..." autocomplete="off" />
+                <button type="submit" class="static-note-submit">LOG</button>
               </div>
-              <div class="note-status-log" id="static-note-status" aria-live="polite" style="margin-top: 0.35rem;"></div>
+              <div class="static-note-status" id="static-note-status" aria-live="polite" style="margin-top: 0.35rem;"></div>
             </form>
-            <div class="chassis-tagline">
-              <span>FOXUS AUDIO RECEIVER</span>
-              <span>REV-404-ANALOG</span>
+            <div class="station-signoff-tag">
+              <span>FOXUS COASTAL RELAY</span>
+              <span>SIGNED OFF AT DAWN</span>
             </div>
           </div>
         </aside>
@@ -237,6 +228,7 @@
     </div>
   </main>
 
+  <!-- Root-relative receiver script -->
   <script src="/receiver.js"></script>
 </body>
 </html>

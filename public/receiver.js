@@ -1,6 +1,6 @@
 /**
- * DEAD AIR // 404.0 — Receiver Logic & Web Audio Engine
- * Pure vanilla JS, zero dependencies.
+ * DEAD AIR // 404.0 — FILE 04-A: "The Last Transmission"
+ * Receiver Logic, Tactile VFO Tuning & Web Audio Carrier Synthesis
  */
 
 (function () {
@@ -9,48 +9,47 @@
   // --- 1. Path Resolution & Missing Route Readout ---
   const currentPath = (window.location.pathname && window.location.pathname !== '/')
     ? window.location.pathname
-    : '/late-night/tape-04';
+    : '/missing-route';
 
-  const livePathEls = document.querySelectorAll('.live-path-readout, #missing-path-readout, #top-path-readout');
+  const livePathEls = document.querySelectorAll('.live-path-readout, #missing-path-readout, #header-path-readout');
   livePathEls.forEach((el) => {
-    if (el) el.textContent = currentPath;
+    if (el && !el.textContent.includes('STATION DIRECTORY')) {
+      el.textContent = currentPath;
+    }
   });
 
-  // --- 2. DOM Element Selectors ---
+  // --- 2. DOM Elements ---
   const slider = document.getElementById('freq-slider');
   const readout = document.getElementById('freq-readout');
   const needle = document.getElementById('tuner-needle');
   const fragment = document.getElementById('fragment-output');
+  const fragmentSourceTag = document.getElementById('fragment-source-tag');
   const stepDown = document.getElementById('step-down');
   const stepUp = document.getElementById('step-up');
   const rotaryKnob = document.getElementById('rotary-knob');
   const knobWrapper = document.getElementById('rotary-knob-wrapper');
+  const dialPip = document.getElementById('dial-pip');
   const carrierStatus = document.getElementById('carrier-lock-status');
-  const snrEl = document.getElementById('stat-snr');
-  const demodEl = document.getElementById('stat-demod');
-  const subsurfaceEl = document.getElementById('stat-subsurface');
-  const crtTintEl = document.getElementById('crt-tint-layer');
   const rackChassis = document.getElementById('rack-chassis');
-  const glassScale = document.getElementById('glass-scale-container');
 
-  // Sound Toggle Elements
+  // Sound Controls
   const soundBtn = document.getElementById('sound-btn');
   const soundLabel = document.getElementById('sound-label');
   const soundLed = document.getElementById('sound-led');
 
-  // Note Logging Elements
+  // Static Note Logging
   const noteForm = document.getElementById('static-note-form');
   const noteInput = document.getElementById('static-note-input');
   const noteStatus = document.getElementById('static-note-status');
 
-  // Motion Reduction Check
+  // Reduced Motion Detection
   let motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
     motionReduced = e.matches;
     if (slider) updateTuner(parseFloat(slider.value));
   });
 
-  // --- 3. Web Audio Synthesis Architecture ---
+  // --- 3. Silent-by-Default Web Audio Synthesis Architecture ---
   let soundOn = false;
   let audioCtx = null;
   let masterGain = null;
@@ -66,6 +65,7 @@
   let easterEggOsc1 = null;
   let easterEggOsc2 = null;
   let easterEggPlaying = false;
+  let mp3Checked = false;
 
   function initAudioContext() {
     if (audioCtx) return;
@@ -73,76 +73,74 @@
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioCtx();
 
-      // Master output bus with soft limiter
       masterGain = audioCtx.createGain();
-      masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      masterGain.gain.linearRampToValueAtTime(0.35, audioCtx.currentTime + 0.4);
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.35);
       masterGain.connect(audioCtx.destination);
 
-      // Pink/Brown Analog Static Noise Generator (2-second looping buffer)
+      // Pink/Brown Ambient Radio Static (2-second looping buffer)
       const bufferSize = audioCtx.sampleRate * 2;
       const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const output = noiseBuffer.getChannelData(0);
       let lastOut = 0.0;
       for (let i = 0; i < bufferSize; i++) {
         const white = Math.random() * 2 - 1;
-        // Brown noise filter integration
         output[i] = (lastOut + (0.02 * white)) / 1.02;
         lastOut = output[i];
-        output[i] *= 3.5; // Gain compensation
+        output[i] *= 3.0;
       }
 
       noiseNode = audioCtx.createBufferSource();
       noiseNode.buffer = noiseBuffer;
       noiseNode.loop = true;
 
-      // Bandpass tracking filter
       noiseFilter = audioCtx.createBiquadFilter();
       noiseFilter.type = 'bandpass';
-      noiseFilter.frequency.setValueAtTime(450, audioCtx.currentTime);
-      noiseFilter.Q.setValueAtTime(1.8, audioCtx.currentTime);
+      noiseFilter.frequency.setValueAtTime(420, audioCtx.currentTime);
+      noiseFilter.Q.setValueAtTime(1.6, audioCtx.currentTime);
 
       noiseGain = audioCtx.createGain();
-      noiseGain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      noiseGain.gain.setValueAtTime(0.09, audioCtx.currentTime);
 
       noiseNode.connect(noiseFilter);
       noiseFilter.connect(noiseGain);
       noiseGain.connect(masterGain);
       noiseNode.start();
 
-      // Carrier Hum (Sine ~80-120Hz modulated by frequency)
+      // Gentle Coastal Carrier Hum (Sine ~80-110 Hz)
       carrierOsc = audioCtx.createOscillator();
       carrierOsc.type = 'sine';
       carrierOsc.frequency.setValueAtTime(94.4, audioCtx.currentTime);
 
       carrierGain = audioCtx.createGain();
-      carrierGain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      carrierGain.gain.setValueAtTime(0.035, audioCtx.currentTime);
 
       carrierOsc.connect(carrierGain);
       carrierGain.connect(masterGain);
       carrierOsc.start();
 
-      // Capstan Motor Flutter (~60Hz tape motor hum)
+      // Tape Capstan Motor Hum (~58 Hz)
       capstanOsc = audioCtx.createOscillator();
       capstanOsc.type = 'triangle';
-      capstanOsc.frequency.setValueAtTime(58.8, audioCtx.currentTime);
+      capstanOsc.frequency.setValueAtTime(58.4, audioCtx.currentTime);
 
       capstanGain = audioCtx.createGain();
-      capstanGain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+      capstanGain.gain.setValueAtTime(0.02, audioCtx.currentTime);
 
       capstanOsc.connect(capstanGain);
       capstanGain.connect(masterGain);
       capstanOsc.start();
 
-      // Check and attach optional audio asset /audio/101-3-fragment.mp3 gracefully
+      // Check for optional MP3 asset gracefully
       setupEasterEggAudio();
-    } catch (err) {
-      console.warn('Web Audio initialization deferral:', err);
+    } catch (_) {
+      // Audio deferral without console pollution
     }
   }
 
   function setupEasterEggAudio() {
-    if (easterEggAudio) return;
+    if (mp3Checked) return;
+    mp3Checked = true;
     try {
       fetch('/audio/101-3-fragment.mp3', { method: 'HEAD', cache: 'no-cache' })
         .then((res) => {
@@ -163,7 +161,6 @@
           }
         })
         .catch(() => {
-          // File missing: seamless fallback to Web Audio synthesizer with zero console errors
           easterEggAudio = null;
         });
     } catch (_) {
@@ -178,32 +175,28 @@
     }
 
     const now = audioCtx.currentTime;
-    const dist = Math.abs(freq - 101.3);
-
-    // Dynamic modulation of continuous static & carrier
     if (noiseFilter) {
-      const centerFreq = 300 + (freq - 88.0) * 45;
-      noiseFilter.frequency.setTargetAtTime(centerFreq, now, 0.05);
+      const center = 280 + (freq - 88.0) * 40;
+      noiseFilter.frequency.setTargetAtTime(center, now, 0.06);
     }
     if (carrierOsc) {
-      const pitch = 60 + (freq - 88.0) * 3.5;
-      carrierOsc.frequency.setTargetAtTime(pitch, now, 0.05);
+      const pitch = 65 + (freq - 88.0) * 3.2;
+      carrierOsc.frequency.setTargetAtTime(pitch, now, 0.06);
     }
 
-    // Tuning notch pip
-    const sweep = audioCtx.createOscillator();
-    const sweepGain = audioCtx.createGain();
-    sweep.type = 'sawtooth';
-    sweep.frequency.setValueAtTime(80 + (freq - 88.0) * 12, now);
-    sweep.frequency.exponentialRampToValueAtTime(60, now + 0.12);
+    const pip = audioCtx.createOscillator();
+    const pipGain = audioCtx.createGain();
+    pip.type = 'sawtooth';
+    pip.frequency.setValueAtTime(75 + (freq - 88.0) * 10, now);
+    pip.frequency.exponentialRampToValueAtTime(55, now + 0.12);
 
-    sweepGain.gain.setValueAtTime(0.025, now);
-    sweepGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    pipGain.gain.setValueAtTime(0.02, now);
+    pipGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
 
-    sweep.connect(sweepGain);
-    sweepGain.connect(masterGain);
-    sweep.start(now);
-    sweep.stop(now + 0.15);
+    pip.connect(pipGain);
+    pipGain.connect(masterGain);
+    pip.start(now);
+    pip.stop(now + 0.14);
   }
 
   function updateEasterEggTone(freq) {
@@ -216,15 +209,14 @@
       if (!easterEggPlaying) {
         easterEggPlaying = true;
 
-        // If actual MP3 element is loaded, smoothly ramp volume
         if (easterEggAudio && easterEggGainNode) {
           easterEggAudio.play().catch(() => {});
           easterEggGainNode.gain.cancelScheduledValues(now);
           easterEggGainNode.gain.setValueAtTime(easterEggGainNode.gain.value, now);
-          easterEggGainNode.gain.linearRampToValueAtTime(0.65, now + 0.5);
+          easterEggGainNode.gain.linearRampToValueAtTime(0.6, now + 0.4);
         }
 
-        // Web Audio Synthesizer Fallback: Eerie harmonic chord cluster (528Hz & 396Hz)
+        // Web Audio Synthesizer Fallback: Eerie harmonic chord cluster (528 Hz & 396 Hz)
         try {
           easterEggOsc1 = audioCtx.createOscillator();
           easterEggOsc2 = audioCtx.createOscillator();
@@ -232,21 +224,20 @@
           const chimeGain2 = audioCtx.createGain();
 
           easterEggOsc1.type = 'sine';
-          easterEggOsc1.frequency.setValueAtTime(528, now); // Solfeggio resonant frequency
-          easterEggOsc1.frequency.setTargetAtTime(396, now + 0.2, 0.4);
+          easterEggOsc1.frequency.setValueAtTime(528, now);
+          easterEggOsc1.frequency.setTargetAtTime(396, now + 0.15, 0.35);
 
           chimeGain1.gain.setValueAtTime(0.001, now);
-          chimeGain1.gain.linearRampToValueAtTime(0.07, now + 0.3);
+          chimeGain1.gain.linearRampToValueAtTime(0.065, now + 0.3);
 
           easterEggOsc2.type = 'triangle';
-          easterEggOsc2.frequency.setValueAtTime(132, now); // Low harmonic sub-octave
+          easterEggOsc2.frequency.setValueAtTime(132, now);
 
           chimeGain2.gain.setValueAtTime(0.001, now);
-          chimeGain2.gain.linearRampToValueAtTime(0.04, now + 0.3);
+          chimeGain2.gain.linearRampToValueAtTime(0.035, now + 0.3);
 
           easterEggOsc1.connect(chimeGain1);
           chimeGain1.connect(masterGain);
-
           easterEggOsc2.connect(chimeGain2);
           chimeGain2.connect(masterGain);
 
@@ -255,39 +246,37 @@
 
           easterEggOsc1._gain = chimeGain1;
           easterEggOsc2._gain = chimeGain2;
-        } catch (e) {}
+        } catch (_) {}
       }
     } else {
       if (easterEggPlaying) {
         easterEggPlaying = false;
 
-        // Fade out MP3
         if (easterEggAudio && easterEggGainNode) {
           easterEggGainNode.gain.cancelScheduledValues(now);
-          easterEggGainNode.gain.linearRampToValueAtTime(0.0001, now + 0.4);
+          easterEggGainNode.gain.linearRampToValueAtTime(0.0001, now + 0.35);
           setTimeout(() => {
             if (!easterEggPlaying && easterEggAudio) easterEggAudio.pause();
-          }, 450);
+          }, 400);
         }
 
-        // Fade out synth oscillators
         if (easterEggOsc1 && easterEggOsc1._gain) {
           easterEggOsc1._gain.gain.cancelScheduledValues(now);
-          easterEggOsc1._gain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
-          easterEggOsc1.stop(now + 0.4);
+          easterEggOsc1._gain.gain.linearRampToValueAtTime(0.0001, now + 0.3);
+          easterEggOsc1.stop(now + 0.35);
           easterEggOsc1 = null;
         }
         if (easterEggOsc2 && easterEggOsc2._gain) {
           easterEggOsc2._gain.gain.cancelScheduledValues(now);
-          easterEggOsc2._gain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
-          easterEggOsc2.stop(now + 0.4);
+          easterEggOsc2._gain.gain.linearRampToValueAtTime(0.0001, now + 0.3);
+          easterEggOsc2.stop(now + 0.35);
           easterEggOsc2 = null;
         }
       }
     }
   }
 
-  // --- 4. Tuner Logic & Lore State Machine ---
+  // --- 4. Tuner Logic & The Night Operator's Last Log ---
   function updateTuner(value) {
     const freq = Math.min(108.0, Math.max(88.0, parseFloat(value)));
     const fixed = freq.toFixed(1);
@@ -295,11 +284,11 @@
     if (slider && slider.value !== fixed) slider.value = fixed;
     if (readout) readout.textContent = fixed;
 
-    // Position needle across 88.0–108.0 MHz range (20.0 MHz span)
+    // Position needle across 88.0–108.0 MHz (20 MHz delta)
     const pct = ((freq - 88.0) / 20.0) * 100;
     if (needle) needle.style.left = `${pct}%`;
 
-    // Rotate rotary knob (360 degrees for 20 MHz = 18 deg / MHz)
+    // Rotate rotary knob (18 degrees per MHz)
     const deg = (freq - 88.0) * 18;
     if (rotaryKnob) {
       rotaryKnob.style.transform = `rotate(${deg}deg)`;
@@ -307,120 +296,93 @@
       rotaryKnob.setAttribute('aria-valuetext', `${fixed} MHz`);
     }
 
-    // Proximity to Anomaly (101.3 MHz)
+    // Distance to 101.3 MHz Easter Egg
     const dist = Math.abs(freq - 101.3);
-    const proximity = Math.max(0, 1 - dist / 2.5); // 0 to 1
 
-    document.documentElement.style.setProperty('--proximity', proximity.toFixed(3));
-
-    // Dynamic Proximity Flicker & CRT Anomaly Distortion
-    if (proximity > 0.15 && !motionReduced) {
-      if (rackChassis) {
-        rackChassis.classList.add('proximity-flicker');
-        if (proximity > 0.6) {
-          rackChassis.classList.add('proximity-jitter');
-        } else {
-          rackChassis.classList.remove('proximity-jitter');
-        }
-      }
-      if (crtTintEl) {
-        const cyanAlpha = (proximity * 0.4).toFixed(3);
-        const amberAlpha = (proximity * 0.15).toFixed(3);
-        crtTintEl.style.background = `radial-gradient(ellipse at 66% 50%, rgba(127, 208, 255, ${cyanAlpha}), rgba(255, 180, 50, ${amberAlpha}) 70%, transparent 100%)`;
-        crtTintEl.style.opacity = '1';
-      }
-      if (glassScale) glassScale.classList.add('proximity-active');
+    // Subtle CRT voltage drift
+    if (dist <= 1.2 && !motionReduced) {
+      if (rackChassis) rackChassis.classList.add('voltage-drift-active');
     } else {
-      if (rackChassis) {
-        rackChassis.classList.remove('proximity-flicker', 'proximity-jitter');
-      }
-      if (crtTintEl) crtTintEl.style.opacity = '0';
-      if (glassScale) glassScale.classList.remove('proximity-active');
+      if (rackChassis) rackChassis.classList.remove('voltage-drift-active');
     }
 
-    // Lore Fragment, Diagnostics & Carrier States
-    if (dist < 0.06) {
-      // EXACT EASTER EGG ANOMALY (101.3 MHz)
+    // Storytelling & Log Fragments
+    if (dist < 0.08) {
+      // 101.3 MHz EASTER EGG (Phosphor Green #9dff7a Lock-on)
       if (fragment) {
-        fragment.innerHTML = '<span style="color: var(--color-ghost-cyan); font-weight: 600;">[CARRIER LOCK // 101.3 MHz]: Condenser mic open in Booth B. Ambient floorboard resonance and rhythmic tape-head bleed. An operator left their thermos on the mixing console before the midnight sign-off.</span>';
+        fragment.innerHTML = '<span style="color: var(--color-phosphor-green); font-weight: 600;">CARRIER LOCKED [101.3 MHz]: &ldquo;To whoever is still scanning the dial: the kettle is still warm on the bench, and the harbour light is cutting through the rain. You are off-route, but you aren&rsquo;t lost. Head back to the home carrier at / whenever you&rsquo;re ready.&rdquo; &mdash; Night Operator</span>';
+        fragment.classList.add('phosphor-locked');
       }
+      if (fragmentSourceTag) fragmentSourceTag.textContent = 'PHOSPHOR LOCK 101.3 MHz';
       if (carrierStatus) {
-        carrierStatus.textContent = 'CARRIER: LOCKED (GHOST)';
-        carrierStatus.className = 'carrier-chip ghost';
+        carrierStatus.textContent = 'LOCKED: 101.3 MHz [GHOST]';
+        carrierStatus.className = 'carrier-chip locked-phosphor';
       }
-      if (snrEl) { snrEl.textContent = '+08.4 dB'; snrEl.className = 'diag-val ghost'; }
-      if (demodEl) { demodEl.textContent = 'ROOM MIC // STEREO'; demodEl.className = 'diag-val ghost'; }
-      if (subsurfaceEl) { subsurfaceEl.textContent = 'BIOLOGICAL PERSISTENCE'; subsurfaceEl.className = 'diag-val ghost'; }
-    } else if (dist <= 0.4) {
+      if (needle) needle.classList.add('phosphor');
+      if (dialPip) dialPip.classList.add('phosphor');
+    } else if (Math.abs(freq - 94.4) < 0.08) {
+      // 94.4 MHz DEFAULT OPERATOR LOG
       if (fragment) {
-        fragment.textContent = '“...harmonic ghosting on channel 2. Heavy transformer hum bleeding through room acoustic foam...”';
+        fragment.textContent = '“...03:41 AM. Tower beacons steady against the fog. Transmitter shed temperature 41°F. If you are hearing this, the night engineer has signed off. The carrier will drift until morning power down...”';
+        fragment.classList.remove('phosphor-locked');
       }
+      if (fragmentSourceTag) fragmentSourceTag.textContent = 'RELAY 94.4 MHz';
       if (carrierStatus) {
-        carrierStatus.textContent = 'CARRIER: FLUTTER';
+        carrierStatus.textContent = 'CARRIER: 94.4 MHz';
         carrierStatus.className = 'carrier-chip';
       }
-      if (snrEl) { snrEl.textContent = '+02.8 dB'; snrEl.className = 'diag-val'; }
-      if (demodEl) { demodEl.textContent = 'WFM / CORRUPTED'; demodEl.className = 'diag-val'; }
-      if (subsurfaceEl) { subsurfaceEl.textContent = 'ANOMALOUS'; subsurfaceEl.className = 'diag-val alert'; }
-    } else if (dist <= 1.2) {
+      if (needle) needle.classList.remove('phosphor');
+      if (dialPip) dialPip.classList.remove('phosphor');
+    } else if (freq < 92.0) {
       if (fragment) {
-        fragment.textContent = '“...sub-band interference detected. Low frequency carrier drift oscillating near transmitter shed...”';
+        fragment.textContent = `“...${fixed} MHz... low-band coastal static. Rain washing across the tower guy wires at Cape Lookout.”`;
+        fragment.classList.remove('phosphor-locked');
       }
-      if (carrierStatus) {
-        carrierStatus.textContent = 'CARRIER: PHASE DRIFT';
-        carrierStatus.className = 'carrier-chip';
-      }
-      if (snrEl) { snrEl.textContent = '-01.4 dB'; snrEl.className = 'diag-val'; }
-      if (demodEl) { demodEl.textContent = 'WFM / MONO'; demodEl.className = 'diag-val'; }
-      if (subsurfaceEl) { subsurfaceEl.textContent = 'INTERFERENCE'; subsurfaceEl.className = 'diag-val alert'; }
-    } else if (Math.abs(freq - 94.4) < 0.06) {
-      // 94.4 MHz MARKER
-      if (fragment) {
-        fragment.textContent = '“...tape transport humming with no reel mounted. Capstan motor running hot at 94.4 MHz. Audio log sign-off logged at 03:41 AM, three hours ahead of current time...”';
-      }
-      if (carrierStatus) {
-        carrierStatus.textContent = 'CARRIER: ACTIVE';
-        carrierStatus.className = 'carrier-chip';
-      }
-      if (snrEl) { snrEl.textContent = '-03.1 dB'; snrEl.className = 'diag-val'; }
-      if (demodEl) { demodEl.textContent = 'WFM / MONO'; demodEl.className = 'diag-val'; }
-      if (subsurfaceEl) { subsurfaceEl.textContent = 'DETECTED'; subsurfaceEl.className = 'diag-val alert'; }
-    } else if (freq < 91.0) {
-      if (fragment) {
-        fragment.textContent = `“...${fixed} MHz... low-band static and tape hiss. Rain washing against the exterior transmission tower.”`;
-      }
-      if (carrierStatus) {
-        carrierStatus.textContent = 'CARRIER: WEAK';
-        carrierStatus.className = 'carrier-chip';
-      }
-      if (snrEl) { snrEl.textContent = '-18.5 dB'; snrEl.className = 'diag-val'; }
-      if (demodEl) { demodEl.textContent = 'WFM / MONO'; demodEl.className = 'diag-val'; }
-      if (subsurfaceEl) { subsurfaceEl.textContent = 'MINIMAL'; subsurfaceEl.className = 'diag-val'; }
-    } else if (freq > 105.0) {
-      if (fragment) {
-        fragment.textContent = `“...${fixed} MHz... high-band flutter. Distant tone beacon repeating an unanswered callsign.”`;
-      }
+      if (fragmentSourceTag) fragmentSourceTag.textContent = `COASTAL AIR ${fixed} MHz`;
       if (carrierStatus) {
         carrierStatus.textContent = 'CARRIER: DRIFT';
         carrierStatus.className = 'carrier-chip';
       }
-      if (snrEl) { snrEl.textContent = '-16.2 dB'; snrEl.className = 'diag-val'; }
-      if (demodEl) { demodEl.textContent = 'WFM / MONO'; demodEl.className = 'diag-val'; }
-      if (subsurfaceEl) { subsurfaceEl.textContent = 'DETECTED'; subsurfaceEl.className = 'diag-val alert'; }
+      if (needle) needle.classList.remove('phosphor');
+      if (dialPip) dialPip.classList.remove('phosphor');
+    } else if (freq >= 96.0 && freq <= 99.0) {
+      if (fragment) {
+        fragment.textContent = `“...${fixed} MHz... sub-band hum. Channel 2 audio fader resting at zero in the empty control booth.”`;
+        fragment.classList.remove('phosphor-locked');
+      }
+      if (fragmentSourceTag) fragmentSourceTag.textContent = `SUB-BAND ${fixed} MHz`;
+      if (carrierStatus) {
+        carrierStatus.textContent = 'CARRIER: IDLE';
+        carrierStatus.className = 'carrier-chip';
+      }
+      if (needle) needle.classList.remove('phosphor');
+      if (dialPip) dialPip.classList.remove('phosphor');
+    } else if (freq > 103.5) {
+      if (fragment) {
+        fragment.textContent = `“...${fixed} MHz... high-band flutter. Distant navigational foghorn echoing off the outer breakwater.”`;
+        fragment.classList.remove('phosphor-locked');
+      }
+      if (fragmentSourceTag) fragmentSourceTag.textContent = `HIGH-BAND ${fixed} MHz`;
+      if (carrierStatus) {
+        carrierStatus.textContent = 'CARRIER: WEAK';
+        carrierStatus.className = 'carrier-chip';
+      }
+      if (needle) needle.classList.remove('phosphor');
+      if (dialPip) dialPip.classList.remove('phosphor');
     } else {
       if (fragment) {
-        fragment.textContent = `“...${fixed} MHz... empty carrier hum. Needle vibration confirms voltage, but no operator voice responds.”`;
+        fragment.textContent = `“...${fixed} MHz... unmodulated carrier tone. Needle voltage holds steady, but the studio microphones are closed.”`;
+        fragment.classList.remove('phosphor-locked');
       }
+      if (fragmentSourceTag) fragmentSourceTag.textContent = `CARRIER ${fixed} MHz`;
       if (carrierStatus) {
         carrierStatus.textContent = 'CARRIER: OPEN';
         carrierStatus.className = 'carrier-chip';
       }
-      if (snrEl) { snrEl.textContent = '-11.2 dB'; snrEl.className = 'diag-val'; }
-      if (demodEl) { demodEl.textContent = 'WFM / MONO'; demodEl.className = 'diag-val'; }
-      if (subsurfaceEl) { subsurfaceEl.textContent = 'DETECTED'; subsurfaceEl.className = 'diag-val alert'; }
+      if (needle) needle.classList.remove('phosphor');
+      if (dialPip) dialPip.classList.remove('phosphor');
     }
 
-    // Audio adjustments
     playTuningTransient(freq);
     updateEasterEggTone(freq);
   }
@@ -446,7 +408,7 @@
     });
   }
 
-  // Rotary Knob Drag & Click Controls
+  // Rotary Knob Drag & Keyboard Controls
   if (knobWrapper && rotaryKnob) {
     let isDragging = false;
     let startY = 0;
@@ -477,7 +439,6 @@
       isDragging = false;
     };
 
-    // Pointer events (unifies desktop mouse and mobile touch!)
     knobWrapper.addEventListener('pointerdown', (e) => {
       startDrag(e.clientX, e.clientY);
       knobWrapper.setPointerCapture(e.pointerId);
@@ -495,7 +456,6 @@
 
     knobWrapper.addEventListener('pointercancel', stopDrag);
 
-    // Rotary Knob Keyboard Accessibility
     rotaryKnob.addEventListener('keydown', (e) => {
       const current = parseFloat(slider ? slider.value : '94.4');
       if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
@@ -519,7 +479,6 @@
       }
     });
 
-    // Rotary Knob Click / Shift-click / Context-menu
     rotaryKnob.addEventListener('click', (e) => {
       const current = parseFloat(slider ? slider.value : '94.4');
       const step = (e.shiftKey || e.altKey) ? -0.2 : 0.2;
@@ -557,11 +516,11 @@
     });
   }
 
-  // --- 6. Local Storage Static Logging ---
+  // Minimal 1-Line Note Logging
   if (noteForm && noteInput) {
     const saved = localStorage.getItem('foxus_404_note');
     if (saved && noteStatus) {
-      noteStatus.textContent = `LAST LOGGED: "${saved}"`;
+      noteStatus.textContent = `RECORDED: "${saved}"`;
     }
 
     noteForm.addEventListener('submit', (e) => {
@@ -584,13 +543,13 @@
     });
   }
 
-  // --- 7. Lightweight Procedural Analog Noise Canvas ---
+  // Lightweight Procedural Noise Canvas
   const canvas = document.getElementById('noise-canvas');
   if (canvas && !motionReduced) {
     const ctx = canvas.getContext('2d', { alpha: true });
     let animId = null;
     let lastDraw = 0;
-    const fpsInterval = 1000 / 18; // 18 fps for authentic vintage film grain with virtually 0% CPU
+    const fpsInterval = 1000 / 18;
 
     const resize = () => {
       canvas.width = Math.min(window.innerWidth, 320);
@@ -613,9 +572,8 @@
         const len = buf.length;
         for (let i = 0; i < len; i++) {
           if (Math.random() < 0.12) {
-            // Analog white/grey noise spark
-            const grey = (Math.random() * 200) | 0;
-            buf[i] = (180 << 24) | (grey << 16) | (grey << 8) | grey;
+            const grey = (Math.random() * 190) | 0;
+            buf[i] = (160 << 24) | (grey << 16) | (grey << 8) | grey;
           } else {
             buf[i] = 0;
           }
@@ -637,7 +595,7 @@
     });
   }
 
-  // --- 8. Initial Tuner Setup (Default: 94.4 MHz) ---
+  // Initial Tuner Setup (Default: 94.4 MHz)
   if (slider) {
     updateTuner(slider.value || 94.4);
   }

@@ -1,35 +1,36 @@
 /* ==========================================================================
-   DEAD AIR // 404.0 — Hardware Receiver Stylesheet
-   Zero-bloat, pure CSS. Strict dark-room tactile receiver aesthetic.
+   DEAD AIR // 404.0 — FILE 04-A: "The Last Transmission"
+   Palette:
+     Blackout Cabinet:   #12090c
+     Station Lettering:  #f1e6d6 (bone-white)
+     Recording Ink:      #ff5c61 (red)
+     Tuning Phosphor:    #9dff7a (green)
+     Muted Secondary:    #a89b8e (ash / coastal mist)
    ========================================================================== */
 
-/* --- Custom Properties & Design Tokens --- */
 :root {
-  --color-void: #050505;
-  --color-void-deep: #070708;
-  --color-chassis: #11100e;
-  --color-chassis-dark: #090807;
-  --color-bezel: #262420;
-  --color-bezel-light: #3d3933;
-  --color-hairline: rgba(140, 136, 129, 0.22);
-  --color-bone: #ece8df;
-  --color-bone-muted: #cac6be;
-  --color-ash: #8c8881;
-  --color-ash-dark: #4a4742;
-  --color-rec-red: #d92b2b;
-  --color-rec-glow: rgba(217, 43, 43, 0.5);
-  --color-ghost-cyan: #7fd0ff;
-  --color-ghost-cyan-glow: rgba(127, 208, 255, 0.35);
+  --color-cabinet: #12090c;
+  --color-cabinet-surface: #1a1014;
+  --color-cabinet-elevated: #24161d;
+  --color-bezel: #352129;
+  --color-bezel-subtle: rgba(168, 155, 142, 0.18);
+  --color-hairline: rgba(168, 155, 142, 0.22);
+  --color-bone: #f1e6d6;
+  --color-bone-soft: #dfd4c4;
+  --color-ink-red: #ff5c61;
+  --color-ink-red-glow: rgba(255, 92, 97, 0.45);
+  --color-phosphor-green: #9dff7a;
+  --color-phosphor-glow: rgba(157, 255, 122, 0.45);
+  --color-muted: #a89b8e;
+  --color-muted-dark: #6e6359;
 
   --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, Monaco, monospace;
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --proximity: 0;
-  --voltage-jitter-x: 0px;
-  --voltage-jitter-y: 0px;
 }
 
-/* --- Base Reset & Typography --- */
+/* --- Base & Reset --- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -37,11 +38,11 @@
 }
 
 html {
-  background-color: var(--color-void);
+  background-color: var(--color-cabinet);
   color: var(--color-bone);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -51,24 +52,21 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-void);
-  background-image: 
-    radial-gradient(circle at 50% 25%, rgba(28, 23, 16, 0.4) 0%, rgba(10, 9, 8, 0.85) 60%, var(--color-void) 100%);
+  background-color: var(--color-cabinet);
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(36, 22, 29, 0.5) 0%, rgba(18, 9, 12, 0.95) 60%, var(--color-cabinet) 100%);
   color: var(--color-bone);
   overflow-x: hidden;
   position: relative;
-  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: var(--color-rec-red);
-  color: #ffffff;
+  background-color: var(--color-ink-red);
+  color: var(--color-cabinet);
 }
 
-/* Tabular numerals for steady readouts */
-.tabular-nums,
-[data-tuner-readout],
-.font-mono {
+.font-mono,
+.tabular-nums {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -82,19 +80,19 @@ body {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--color-rec-red);
+  outline: 2px solid var(--color-ink-red);
   outline-offset: 2px;
 }
 
-/* --- Analog Grain & CRT Scanline Overlays --- */
+/* --- Ambient Noise Canvas & Subtle CRT Scanlines --- */
 #noise-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 100;
-  opacity: 0.055;
+  z-index: 99;
+  opacity: 0.045;
   mix-blend-mode: screen;
 }
 
@@ -103,26 +101,26 @@ input:focus-visible {
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  background: 
-    linear-gradient(rgba(18, 16, 14, 0) 50%, rgba(0, 0, 0, 0.35) 50%),
-    radial-gradient(circle at 50% 50%, transparent 65%, rgba(0, 0, 0, 0.85) 100%);
+  background:
+    linear-gradient(rgba(18, 9, 12, 0) 50%, rgba(0, 0, 0, 0.3) 50%),
+    radial-gradient(circle at 50% 50%, transparent 68%, rgba(10, 4, 7, 0.85) 100%);
   background-size: 100% 4px, 100% 100%;
 }
 
-/* --- Header & Callsign Bar --- */
+/* --- Top Callsign Header --- */
 .station-header {
   position: sticky;
   top: 0;
   z-index: 50;
   width: 100%;
-  background-color: rgba(5, 5, 5, 0.94);
+  background-color: rgba(18, 9, 12, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-bezel);
 }
 
 .header-inner {
-  max-width: 1180px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 1rem;
   height: 52px;
@@ -153,12 +151,12 @@ input:focus-visible {
   display: inline-block;
   width: 6px;
   height: 6px;
-  background-color: var(--color-rec-red);
-  margin-right: 4px;
+  background-color: var(--color-ink-red);
+  margin-right: 5px;
 }
 
 .path-separator {
-  color: var(--color-ash-dark);
+  color: var(--color-muted-dark);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -166,18 +164,11 @@ input:focus-visible {
 .live-path-readout {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 260px;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  max-width: 280px;
 }
 
 /* Sound Toggle Button */
@@ -188,47 +179,47 @@ input:focus-visible {
   text-transform: uppercase;
   padding: 6px 12px;
   min-height: 38px;
-  background-color: var(--color-chassis);
+  background-color: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
-  color: var(--color-ash);
+  color: var(--color-muted);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
 .sound-toggle:hover {
-  border-color: var(--color-bezel-light);
+  border-color: var(--color-muted);
   color: var(--color-bone);
 }
 
 .sound-toggle[aria-pressed="true"] {
-  border-color: rgba(217, 43, 43, 0.6);
+  border-color: rgba(255, 92, 97, 0.6);
   color: var(--color-bone);
-  background-color: #171212;
+  background-color: #24141a;
 }
 
 .sound-led {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: var(--color-ash-dark);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--color-muted-dark);
+  transition: all 0.2s ease;
 }
 
 .sound-toggle[aria-pressed="true"] .sound-led {
-  background-color: var(--color-rec-red);
-  box-shadow: 0 0 8px var(--color-rec-red);
+  background-color: var(--color-ink-red);
+  box-shadow: 0 0 8px var(--color-ink-red-glow);
 }
 
 /* --- Layout & Chassis Console --- */
 .console-wrapper {
   flex: 1;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 1.25rem 1rem 2.5rem;
+  padding: 1.5rem 1rem 3rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -237,19 +228,19 @@ input:focus-visible {
 }
 
 .rack-chassis {
-  background-color: var(--color-chassis);
+  background-color: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
   position: relative;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.9);
   transition: border-color 0.2s ease;
 }
 
-/* Machine screw accents */
+/* Hardware Screw Accents */
 .screw {
   position: absolute;
   width: 10px;
   height: 10px;
-  background-color: #0c0b0a;
+  background-color: #0d0609;
   border: 1px solid var(--color-bezel);
   border-radius: 50%;
   display: flex;
@@ -260,14 +251,14 @@ input:focus-visible {
   content: '';
   width: 6px;
   height: 1px;
-  background-color: var(--color-bezel-light);
+  background-color: var(--color-muted-dark);
 }
 .screw-tl { top: -6px; left: 16px; }
 .screw-tr { top: -6px; right: 16px; transform: rotate(35deg); }
 .screw-bl { bottom: -6px; left: 16px; transform: rotate(90deg); }
 .screw-br { bottom: -6px; right: 16px; transform: rotate(-40deg); }
 
-/* Top Chassis Bar */
+/* Chassis Top Bar */
 .chassis-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -276,7 +267,7 @@ input:focus-visible {
   gap: 0.75rem;
   padding: 0.85rem 1.25rem;
   border-bottom: 1px solid var(--color-bezel);
-  background-color: var(--color-chassis-dark);
+  background-color: #160c10;
 }
 
 .rec-badge {
@@ -284,7 +275,7 @@ input:focus-visible {
   align-items: center;
   gap: 6px;
   padding: 3px 8px;
-  background-color: #070707;
+  background-color: #0d0609;
   border: 1px solid var(--color-bezel);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -298,14 +289,14 @@ input:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: var(--color-rec-red);
-  box-shadow: 0 0 6px var(--color-rec-red);
-  animation: recBlink 2.2s infinite ease-in-out;
+  background-color: var(--color-ink-red);
+  box-shadow: 0 0 6px var(--color-ink-red-glow);
+  animation: recBlink 2.5s infinite ease-in-out;
 }
 
 @keyframes recBlink {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
+  50% { opacity: 0.3; }
 }
 
 .chassis-meta {
@@ -313,33 +304,33 @@ input:focus-visible {
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-ash);
+  font-size: 11px;
+  color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
-/* Two-Column Grid */
+/* Two-Column Chassis Grid */
 .chassis-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
-  padding: 1.25rem;
+  gap: 1.5rem;
+  padding: 1.5rem;
 }
 
 @media (min-width: 900px) {
   .chassis-grid {
-    grid-template-columns: 1.8fr 1fr;
-    gap: 1.5rem;
-    padding: 1.75rem;
+    grid-template-columns: 1.9fr 1.1fr;
+    gap: 1.75rem;
+    padding: 2rem;
   }
 }
 
-/* Left Column / Tuner Receiver Section */
+/* Left Receiver Column */
 .receiver-main {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .station-intro {
@@ -362,8 +353,8 @@ input:focus-visible {
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.04em;
-  color: var(--color-rec-red);
-  text-shadow: 0 0 20px rgba(217, 43, 43, 0.45);
+  color: var(--color-ink-red);
+  text-shadow: 0 0 20px var(--color-ink-red-glow);
   user-select: none;
   flex-shrink: 0;
 }
@@ -384,31 +375,30 @@ input:focus-visible {
   font-size: 10px;
   font-family: var(--font-mono);
   padding: 2px 6px;
-  border: 1px solid rgba(217, 43, 43, 0.4);
-  background-color: rgba(217, 43, 43, 0.08);
-  color: var(--color-rec-red);
+  border: 1px solid rgba(255, 92, 97, 0.4);
+  background-color: rgba(255, 92, 97, 0.08);
+  color: var(--color-ink-red);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .intro-text p {
-  color: var(--color-ash);
-  font-size: 0.92rem;
-  line-height: 1.55;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
   margin-top: 0.35rem;
-  max-width: 640px;
+  max-width: 620px;
 }
 
-/* Receiver Cabinet Module */
+/* Receiver Cabinet Faceplate */
 .receiver-cabinet {
-  background-color: var(--color-void-deep);
+  background-color: #0e0709;
   border: 1px solid var(--color-bezel);
-  padding: 1.25rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.5rem;
   position: relative;
-  overflow: hidden;
 }
 
 .receiver-controls-bar {
@@ -417,7 +407,7 @@ input:focus-visible {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding-bottom: 0.85rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-bezel);
 }
 
@@ -429,7 +419,7 @@ input:focus-visible {
 
 .freq-digits {
   font-family: var(--font-mono);
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
   font-weight: 700;
   color: var(--color-bone);
   letter-spacing: -0.02em;
@@ -438,7 +428,7 @@ input:focus-visible {
 .freq-unit {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -446,63 +436,62 @@ input:focus-visible {
 .carrier-chip {
   font-family: var(--font-mono);
   font-size: 10px;
-  padding: 2px 6px;
-  border: 1px solid var(--color-rec-red);
-  color: var(--color-rec-red);
-  background-color: rgba(217, 43, 43, 0.1);
-  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border: 1px solid var(--color-ink-red);
+  color: var(--color-ink-red);
+  background-color: rgba(255, 92, 97, 0.1);
+  letter-spacing: 0.06em;
   margin-left: 0.35rem;
-  transition: all 0.15s ease;
+  transition: all 0.2s ease;
 }
 
-.carrier-chip.ghost {
-  border-color: var(--color-ghost-cyan);
-  color: var(--color-ghost-cyan);
-  background-color: rgba(127, 208, 255, 0.15);
-  box-shadow: 0 0 10px rgba(127, 208, 255, 0.35);
+.carrier-chip.locked-phosphor {
+  border-color: var(--color-phosphor-green);
+  color: var(--color-phosphor-green);
+  background-color: rgba(157, 255, 122, 0.12);
+  box-shadow: 0 0 10px var(--color-phosphor-glow);
 }
 
 .fine-tune-group {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .fine-tune-label {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   letter-spacing: 0.08em;
   margin-right: 0.25rem;
 }
 
 .step-btn {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  min-width: 42px;
-  height: 36px;
-  background-color: #181714;
+  min-width: 44px;
+  height: 38px;
+  background-color: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
   color: var(--color-bone);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  transition: all 0.12s ease;
 }
 
 .step-btn:hover {
-  background-color: #24221e;
-  border-color: var(--color-bezel-light);
-  color: #ffffff;
+  background-color: var(--color-cabinet-elevated);
+  border-color: var(--color-muted);
 }
 
 .step-btn:active {
-  background-color: #070707;
+  background-color: #0b0507;
 }
 
-/* Glass Tuning Dial Section */
+/* Horizontal Analog Tuning Scale Section */
 .tuning-dial-row {
   display: grid;
   grid-template-columns: 1fr;
@@ -513,21 +502,21 @@ input:focus-visible {
 @media (min-width: 640px) {
   .tuning-dial-row {
     grid-template-columns: 1fr 140px;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 }
 
 .glass-scale-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .glass-scale-container {
   position: relative;
   width: 100%;
-  height: 82px;
-  background-color: #0c0b0a;
+  height: 86px;
+  background-color: #0a0406;
   border: 1px solid var(--color-bezel);
   overflow: hidden;
   user-select: none;
@@ -537,44 +526,39 @@ input:focus-visible {
   padding: 0 0.5rem 0.4rem;
 }
 
-/* Glass Glare & Scratch Lines */
-.glass-glare {
+/* Worn smooth dial highlights at 94.4 and 101.3 */
+.worn-dial-surface {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0%, transparent 40%, rgba(0, 0, 0, 0.3) 100%);
+  background:
+    radial-gradient(circle at 32% 50%, rgba(255, 92, 97, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 66.5% 50%, rgba(157, 255, 122, 0.09) 0%, transparent 45%),
+    linear-gradient(to bottom, rgba(241, 230, 214, 0.03) 0%, transparent 35%, rgba(0, 0, 0, 0.4) 100%);
   pointer-events: none;
-}
-
-/* Sickly CRT Chromatic Tint & Proximity Aura */
-.crt-tint-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-.proximity-active .crt-tint-layer {
-  opacity: 1;
 }
 
 .scale-svg {
   width: 100%;
-  height: 44px;
+  height: 48px;
   display: block;
 }
 
-/* Glowing Red Needle */
+/* Glowing Tuning Needle */
 .tuner-needle {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 2px;
-  background-color: var(--color-rec-red);
-  box-shadow: 0 0 10px var(--color-rec-red);
+  background-color: var(--color-ink-red);
+  box-shadow: 0 0 10px var(--color-ink-red-glow);
   pointer-events: none;
   transition: left 0.06s linear;
   z-index: 5;
+}
+
+.tuner-needle.phosphor {
+  background-color: var(--color-phosphor-green);
+  box-shadow: 0 0 12px var(--color-phosphor-glow);
 }
 
 .tuner-needle::after {
@@ -585,17 +569,17 @@ input:focus-visible {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--color-rec-red);
-  box-shadow: 0 0 8px var(--color-rec-red);
+  background-color: inherit;
+  box-shadow: inherit;
 }
 
-/* Range Slider */
+/* Frequency Range Slider */
 .freq-slider {
   width: 100%;
   height: 8px;
   appearance: none;
   -webkit-appearance: none;
-  background: #181714;
+  background: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
   outline: none;
   cursor: pointer;
@@ -606,19 +590,19 @@ input:focus-visible {
   -webkit-appearance: none;
   appearance: none;
   width: 14px;
-  height: 20px;
-  background: var(--color-rec-red);
+  height: 22px;
+  background: var(--color-ink-red);
   border: 1px solid #000;
-  box-shadow: 0 0 6px rgba(217, 43, 43, 0.75);
+  box-shadow: 0 0 6px var(--color-ink-red-glow);
   cursor: ew-resize;
 }
 
 .freq-slider::-moz-range-thumb {
   width: 14px;
-  height: 20px;
-  background: var(--color-rec-red);
+  height: 22px;
+  background: var(--color-ink-red);
   border: 1px solid #000;
-  box-shadow: 0 0 6px rgba(217, 43, 43, 0.75);
+  box-shadow: 0 0 6px var(--color-ink-red-glow);
   cursor: ew-resize;
   border-radius: 0;
 }
@@ -629,30 +613,35 @@ input:focus-visible {
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   padding: 0 2px;
 }
 
-.marker-target {
-  color: var(--color-ghost-cyan);
+.marker-highlight-red {
+  color: var(--color-ink-red);
+}
+
+.marker-highlight-phosphor {
+  color: var(--color-phosphor-green);
   display: inline-flex;
   align-items: center;
   gap: 3px;
 }
 
-.marker-target-dot {
+.marker-dot-phosphor {
   width: 4px;
   height: 4px;
-  background-color: var(--color-ghost-cyan);
+  background-color: var(--color-phosphor-green);
   border-radius: 50%;
   display: inline-block;
+  box-shadow: 0 0 4px var(--color-phosphor-glow);
 }
 
-/* Tactile Rotary Dial Button */
+/* Tactile Rotary Dial */
 .rotary-unit {
-  background-color: #0d0c0a;
+  background-color: #150a0e;
   border: 1px solid var(--color-bezel);
-  padding: 0.85rem;
+  padding: 0.9rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -662,8 +651,8 @@ input:focus-visible {
 .rotary-title {
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--color-ash);
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
   text-transform: uppercase;
   margin-bottom: 0.5rem;
 }
@@ -690,14 +679,14 @@ input:focus-visible {
   border-radius: 50%;
   background: repeating-conic-gradient(
     from 0deg,
-    #2a2723 0deg 4deg,
-    #151412 4deg 8deg
+    #2f1b23 0deg 4deg,
+    #170b10 4deg 8deg
   );
   padding: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 4px 14px rgba(0, 0, 0, 0.7);
 }
 
 .rotary-dial-face {
@@ -705,8 +694,8 @@ input:focus-visible {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #22201c 0%, #12110f 70%, #090807 100%);
-  border: 1px solid var(--color-bezel-light);
+  background: radial-gradient(circle at 35% 35%, #2a1720 0%, #170b10 70%, #0d0609 100%);
+  border: 1px solid var(--color-bezel);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -718,7 +707,7 @@ input:focus-visible {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: #070707;
+  background-color: #0b0507;
   border: 1px solid var(--color-bezel);
 }
 
@@ -727,9 +716,15 @@ input:focus-visible {
   top: 4px;
   width: 3px;
   height: 12px;
-  background-color: var(--color-rec-red);
+  background-color: var(--color-ink-red);
   border-radius: 1px;
-  box-shadow: 0 0 4px var(--color-rec-red);
+  box-shadow: 0 0 4px var(--color-ink-red-glow);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dial-pip.phosphor {
+  background-color: var(--color-phosphor-green);
+  box-shadow: 0 0 6px var(--color-phosphor-glow);
 }
 
 .rotary-sub-label {
@@ -738,18 +733,18 @@ input:focus-visible {
   width: 100%;
   font-family: var(--font-mono);
   font-size: 9px;
-  color: var(--color-ash-dark);
+  color: var(--color-muted-dark);
   margin-top: 0.35rem;
 }
 
 /* Recovered Live Fragment Box */
 .fragment-box {
-  background-color: var(--color-chassis);
+  background-color: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
-  padding: 1rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .fragment-header {
@@ -757,36 +752,41 @@ input:focus-visible {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-ash);
+  font-size: 11px;
+  color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .fragment-text {
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--color-bone);
-  min-height: 2.8rem;
-  transition: color 0.15s ease;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-bone-soft);
+  min-height: 3.8rem;
+  transition: color 0.2s ease;
 }
 
-/* --- Right Column / Rack Telemetry & Logging --- */
+.fragment-text.phosphor-locked {
+  color: var(--color-phosphor-green);
+  text-shadow: 0 0 8px rgba(157, 255, 122, 0.3);
+}
+
+/* --- Right Column / Storytelling & Station Recovery --- */
 .rack-sidebar {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
-  background-color: var(--color-void-deep);
+  background-color: #0e0709;
   border: 1px solid var(--color-bezel);
-  padding: 1.25rem;
+  padding: 1.5rem;
 }
 
 .sidebar-section {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .section-head {
@@ -799,33 +799,51 @@ input:focus-visible {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-transform: uppercase;
 }
 
 .section-dot {
   width: 6px;
   height: 6px;
-  background-color: var(--color-ash);
+  background-color: var(--color-muted);
   border-radius: 50%;
 }
 
-.action-stack {
+.story-narrative-card {
+  background-color: var(--color-cabinet-surface);
+  border: 1px solid var(--color-bezel);
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
-/* Primary Recovery Button */
-.btn-primary-recovery {
-  width: 100%;
-  padding: 0.85rem 1rem;
-  background-color: var(--color-bone);
-  color: var(--color-void);
+.story-narrative-card h3 {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-bone);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.story-narrative-card p {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Primary Return Button (Directly to /) */
+.btn-primary-return {
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  background-color: var(--color-bone);
+  color: var(--color-cabinet);
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   text-align: center;
@@ -835,96 +853,40 @@ input:focus-visible {
   gap: 0.5rem;
   border: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
-.btn-primary-recovery:hover {
+.btn-primary-return:hover {
   background-color: #ffffff;
+  box-shadow: 0 0 16px rgba(241, 230, 214, 0.3);
 }
 
-.btn-secondary-action {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  background-color: var(--color-chassis);
-  border: 1px solid var(--color-bezel);
-  color: var(--color-bone);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.btn-secondary-action:hover {
-  border-color: var(--color-bezel-light);
-  background-color: #1a1916;
-}
-
-/* Diagnostics Display Panel */
-.diagnostics-panel {
-  background-color: var(--color-chassis);
-  border: 1px solid var(--color-bezel);
-  padding: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
-.diag-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--color-ash);
-}
-
-.diag-val {
-  color: var(--color-bone);
-  font-weight: 500;
-}
-
-.diag-val.alert {
-  color: var(--color-rec-red);
-}
-
-.diag-val.ghost {
-  color: var(--color-ghost-cyan);
-}
-
-/* Static Note Logging Form */
-.note-logging-box {
+/* 1-Line Minimal Persistent Static Note Form */
+.static-note-box {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   border-top: 1px solid var(--color-bezel);
-  padding-top: 1rem;
+  padding-top: 1.25rem;
 }
 
-.note-label {
+.static-note-label {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.note-input-row {
+.static-note-row {
   display: flex;
   gap: 0.35rem;
 }
 
-.note-input {
+.static-note-input {
   flex: 1;
   min-width: 0;
-  background-color: var(--color-chassis);
+  background-color: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
   padding: 0.5rem 0.75rem;
   font-family: var(--font-mono);
@@ -933,17 +895,17 @@ input:focus-visible {
   outline: none;
 }
 
-.note-input::placeholder {
-  color: var(--color-ash-dark);
+.static-note-input::placeholder {
+  color: var(--color-muted-dark);
 }
 
-.note-input:focus {
-  border-color: var(--color-bone-muted);
+.static-note-input:focus {
+  border-color: var(--color-bone);
 }
 
-.note-submit-btn {
+.static-note-submit {
   padding: 0.5rem 0.85rem;
-  background-color: #181714;
+  background-color: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
   color: var(--color-bone);
   font-family: var(--font-mono);
@@ -955,176 +917,88 @@ input:focus-visible {
   transition: all 0.15s ease;
 }
 
-.note-submit-btn:hover {
+.static-note-submit:hover {
   background-color: var(--color-bone);
-  color: var(--color-void);
+  color: var(--color-cabinet);
 }
 
-.note-status-log {
+.static-note-status {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   min-height: 1.25rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.chassis-tagline {
+.station-signoff-tag {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--color-ash-dark);
-  border-top: 1px solid rgba(140, 136, 129, 0.15);
+  color: var(--color-muted-dark);
+  border-top: 1px solid rgba(168, 155, 142, 0.15);
   padding-top: 0.5rem;
   margin-top: 0.5rem;
 }
 
-/* --- Signal Archive / Main Index Specific Styles --- */
-.archive-hero {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  background-color: var(--color-chassis-dark);
+/* --- Station Directory / Index Specific Styles --- */
+.directory-hero {
+  padding: 1.75rem 1.5rem;
   border-bottom: 1px solid var(--color-bezel);
-}
-
-.archive-header-row {
+  background-color: #160c10;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
-@media (min-width: 800px) {
-  .archive-header-row {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
-}
-
-.archive-title-group h1 {
+.directory-hero-title {
   font-family: var(--font-mono);
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--color-bone);
-  text-transform: uppercase;
 }
 
-.archive-title-group p {
-  color: var(--color-ash);
+.directory-hero-desc {
+  color: var(--color-muted);
   font-size: 0.95rem;
-  max-width: 620px;
+  max-width: 680px;
   line-height: 1.6;
-  margin-top: 0.5rem;
 }
 
-/* Oscillogram Display */
-.oscillogram-card {
-  background-color: var(--color-chassis);
-  border: 1px solid var(--color-bezel);
-  padding: 0.85rem;
-  min-width: 260px;
+.directory-list-section {
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.75rem;
 }
 
-.oscillogram-head {
+.directory-list-head {
   display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-ash);
-}
-
-.oscillogram-svg {
-  width: 100%;
-  height: 54px;
-  color: var(--color-rec-red);
-}
-
-/* Telemetry Matrix Grid */
-.telemetry-matrix {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
-  padding: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .telemetry-matrix {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.telemetry-cell {
-  background-color: var(--color-void-deep);
-  border: 1px solid var(--color-bezel);
-  padding: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.telemetry-cell-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-ash);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.telemetry-cell-value {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--color-bone);
-}
-
-.telemetry-cell-sub {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-ash-dark);
-}
-
-/* Drift Routes List (Clickable 404 Triggers) */
-.drift-routes-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  padding: 1.25rem;
-  border-top: 1px solid var(--color-bezel);
-}
-
-.drift-routes-head {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-ash);
+  color: var(--color-muted);
   padding-bottom: 0.25rem;
 }
 
-.drift-route-card {
+.frequency-route-card {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 1rem;
-  background-color: var(--color-void-deep);
+  padding: 1.1rem 1.25rem;
+  background-color: #0e0709;
   border: 1px solid var(--color-bezel);
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
 @media (min-width: 640px) {
-  .drift-route-card {
+  .frequency-route-card {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -1132,96 +1006,100 @@ input:focus-visible {
   }
 }
 
-.drift-route-card:hover {
-  background-color: var(--color-chassis);
-  border-color: var(--color-bezel-light);
+.frequency-route-card:hover {
+  background-color: var(--color-cabinet-surface);
+  border-color: var(--color-muted);
 }
 
-.drift-route-main {
+.frequency-route-main {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  min-width: 0;
 }
 
-.drift-route-title {
+.frequency-route-title {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--color-bone);
 }
 
-.drift-route-card:hover .drift-route-title {
-  color: var(--color-rec-red);
+.frequency-route-card:hover .frequency-route-title {
+  color: var(--color-ink-red);
 }
 
-.drift-route-tag {
+.frequency-tag {
   font-size: 10px;
-  padding: 1px 5px;
-  background-color: #1a1815;
+  padding: 1px 6px;
+  background-color: #1f1116;
   border: 1px solid var(--color-bezel);
-  color: var(--color-rec-red);
+  color: var(--color-ink-red);
 }
 
-.drift-route-desc {
-  font-size: 12px;
-  color: var(--color-ash);
-  line-height: 1.4;
+.frequency-tag.phosphor {
+  border-color: rgba(157, 255, 122, 0.4);
+  color: var(--color-phosphor-green);
 }
 
-.drift-route-action {
+.frequency-route-desc {
+  font-size: 12.5px;
+  color: var(--color-muted);
+  line-height: 1.45;
+}
+
+.frequency-route-action {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   display: flex;
   align-items: center;
   gap: 0.35rem;
   white-space: nowrap;
 }
 
-.drift-route-card:hover .drift-route-action {
+.frequency-route-card:hover .frequency-route-action {
   color: var(--color-bone);
 }
 
-/* Custom Route Launcher Form */
-.custom-launcher-form {
-  margin: 1.25rem;
-  background-color: var(--color-void-deep);
+/* Custom Broken-URL Input Box */
+.custom-scanner-box {
+  margin: 1.5rem;
+  background-color: #0e0709;
   border: 1px solid var(--color-bezel);
-  padding: 1rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
-  .custom-launcher-form {
+  .custom-scanner-box {
     flex-direction: row;
     align-items: stretch;
   }
 }
 
-.launcher-input-wrapper {
+.scanner-input-group {
   flex: 1;
   display: flex;
   align-items: center;
-  background-color: var(--color-chassis);
+  background-color: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
   padding: 0.5rem 0.75rem;
 }
 
-.launcher-prefix {
+.scanner-prefix {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   user-select: none;
 }
 
-.launcher-input {
+.scanner-input {
   flex: 1;
   background: transparent;
   border: none;
@@ -1232,9 +1110,9 @@ input:focus-visible {
   padding: 0 0.35rem;
 }
 
-.launcher-btn {
-  padding: 0.65rem 1.25rem;
-  background-color: #1a1815;
+.scanner-btn {
+  padding: 0.7rem 1.25rem;
+  background-color: var(--color-cabinet-surface);
   border: 1px solid var(--color-bezel);
   color: var(--color-bone);
   font-family: var(--font-mono);
@@ -1250,40 +1128,25 @@ input:focus-visible {
   transition: all 0.15s ease;
 }
 
-.launcher-btn:hover {
+.scanner-btn:hover {
   background-color: var(--color-bone);
-  color: var(--color-void);
+  color: var(--color-cabinet);
 }
 
-/* --- Proximity Flicker & CRT Anomaly Animations --- */
-@keyframes voltageSag {
-  0%   { opacity: 1; }
-  18%  { opacity: 0.94; }
-  22%  { opacity: 0.98; }
-  45%  { opacity: 0.92; }
-  48%  { opacity: 0.97; }
-  72%  { opacity: 0.93; }
-  100% { opacity: 1; }
+/* --- Subtle CRT Voltage Drift Animation --- */
+@keyframes crtVoltageDrift {
+  0%   { opacity: 1; transform: translate(0, 0); }
+  25%  { opacity: 0.96; transform: translate(-0.4px, 0.3px); }
+  50%  { opacity: 0.98; transform: translate(0.3px, -0.2px); }
+  75%  { opacity: 0.95; transform: translate(-0.2px, -0.3px); }
+  100% { opacity: 1; transform: translate(0, 0); }
 }
 
-@keyframes needleJitter {
-  0%   { transform: translate(0, 0); }
-  20%  { transform: translate(-0.6px, 0.4px); }
-  40%  { transform: translate(0.5px, -0.3px); }
-  60%  { transform: translate(-0.4px, -0.3px); }
-  80%  { transform: translate(0.3px, 0.5px); }
-  100% { transform: translate(0, 0); }
+.voltage-drift-active {
+  animation: crtVoltageDrift 0.28s infinite alternate ease-in-out;
 }
 
-.proximity-flicker {
-  animation: voltageSag 0.35s infinite alternate ease-in-out;
-}
-
-.proximity-jitter {
-  animation: needleJitter 0.14s infinite alternate;
-}
-
-/* --- Strict Prefers-Reduced-Motion --- */
+/* --- Prefers-Reduced-Motion --- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1295,8 +1158,7 @@ input:focus-visible {
   }
 
   .rec-pulse-dot,
-  .proximity-flicker,
-  .proximity-jitter {
+  .voltage-drift-active {
     animation: none !important;
     transform: none !important;
   }

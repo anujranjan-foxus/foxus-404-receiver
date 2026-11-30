@@ -3,29 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SIGNAL ARCHIVE // 404.FOXUS.PRO</title>
-  <meta name="description" content="Signal Archive node for 404.foxus.pro. Standalone dead air carrier receiver." />
-  
+  <title>STATION DIRECTORY // 404.FOXUS.PRO</title>
+  <meta name="description" content="FOXUS-404 Station Directory. A minimal coastal relay archive and dead air receiver." />
+
+  <!-- Preconnect & Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Root-relative stylesheet -->
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <!-- Analog Procedural Static Grain & CRT Scanline Vignette -->
+  <!-- Analog Procedural Static Grain Canvas & Subtle CRT Scanlines -->
   <canvas id="noise-canvas" aria-hidden="true"></canvas>
   <div class="crt-vignette" aria-hidden="true"></div>
 
-  <!-- STATION HEADER -->
+  <!-- TOP CALLSIGN & ROOT HEADER -->
   <header class="station-header">
     <div class="header-inner">
       <div class="callsign-group">
         <span class="station-badge"><span class="badge-dot"></span>FOXUS-404</span>
         <span class="path-separator">//</span>
-        <span class="live-path-readout" id="header-path-readout">SIGNAL ARCHIVE [STANDALONE NODE]</span>
+        <span class="live-path-readout" id="header-path-readout">STATION DIRECTORY [ROOT 200 OK]</span>
       </div>
       <div class="header-actions">
-        <button type="button" class="sound-toggle" id="sound-btn" aria-pressed="false" aria-label="Toggle analog audio monitor">
+        <button type="button" class="sound-toggle" id="sound-btn" aria-pressed="false" aria-label="Toggle analog audio receiver monitor">
           <span class="sound-led" id="sound-led"></span>
           <span id="sound-label">SOUND: OFF</span>
         </button>
@@ -33,10 +36,10 @@
     </div>
   </header>
 
-  <!-- MAIN ARCHIVE CONSOLE -->
+  <!-- MAIN STATION DIRECTORY CONSOLE -->
   <main class="console-wrapper">
     <div class="rack-chassis" id="rack-chassis">
-      <!-- Machine Screw Faceplate Accents -->
+      <!-- Hardware Machine Screws -->
       <div class="screw screw-tl" aria-hidden="true"></div>
       <div class="screw screw-tr" aria-hidden="true"></div>
       <div class="screw screw-bl" aria-hidden="true"></div>
@@ -47,163 +50,116 @@
         <div style="display: flex; align-items: center; gap: 0.65rem;">
           <span class="rec-badge">
             <span class="rec-pulse-dot" aria-hidden="true"></span>
-            REC
+            STATION ACTIVE
           </span>
           <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-bone);">
-            UNIT: 404-RCV-MK4 // STANDALONE NODE
+            COASTAL RELAY MK-IV // 404.FOXUS.PRO
           </span>
         </div>
         <div class="chassis-meta">
-          <span>CARRIER: ARMED</span>
-          <span style="color: var(--color-bezel-light);">|</span>
-          <span>LATENCY: 0.00ms</span>
+          <span>BROADCAST ARCHIVE</span>
+          <span style="color: var(--color-bezel-subtle);">|</span>
+          <span>FILE 04-A</span>
         </div>
       </div>
 
-      <!-- Archive Hero Section -->
-      <section class="archive-hero" aria-label="Signal Archive Overview">
-        <div class="archive-header-row">
-          <div class="archive-title-group">
-            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-rec-red); letter-spacing: 0.12em; text-transform: uppercase;">
-              SUB-BAND MONITOR // LOST CARRIER DETECTOR
-            </div>
-            <h1 style="margin-top: 0.35rem;">SIGNAL ARCHIVE</h1>
-            <p>
-              When a route on <strong style="color: var(--color-bone); font-family: var(--font-mono);">404.foxus.pro</strong> is addressed that does not exist, the carrier does not throw a generic error. The request drops into an unmonitored sub-band—energizing capstans, opening dead room microphones, and locking onto phantom frequencies left running after midnight lockup.
-            </p>
-          </div>
-
-          <!-- Oscillogram Indicator Card -->
-          <div class="oscillogram-card">
-            <div class="oscillogram-head">
-              <span>CARRIER HARMONIC</span>
-              <span style="color: var(--color-rec-red); font-family: var(--font-mono);">404.0 MHz</span>
-            </div>
-            <svg class="oscillogram-svg" viewBox="0 0 280 64" fill="none" aria-label="Dead Air Carrier Oscillogram">
-              <path d="M0 32 L40 32 L50 30 L60 34 L75 32 L90 32 L100 24 L110 40 L120 18 L130 46 L140 28 L150 36 L160 32 L180 32 L190 29 L200 35 L210 32 L280 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
-              <line x1="140" y1="0" x2="140" y2="64" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" stroke-opacity="0.3"></line>
-            </svg>
-            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--color-ash-dark);">
-              <span>PHANTOM NOISE: -64dB</span>
-              <span>LOCK: DRIFT</span>
-            </div>
-          </div>
-        </div>
+      <!-- Station Directory Overview -->
+      <section class="directory-hero" aria-label="Station Directory Overview">
+        <h1 class="directory-hero-title">THE LAST TRANSMISSION</h1>
+        <p class="directory-hero-desc">
+          <strong style="color: var(--color-bone); font-family: var(--font-mono);">404.foxus.pro</strong> is an isolated late-night coastal relay station. When a path is requested that does not exist, the server returns an actual HTTP 404 status code, locking the receiver into drifting dead air left behind after the final operator sign-off.
+        </p>
       </section>
 
-      <!-- Hardware Telemetry Matrix -->
-      <section class="telemetry-matrix" aria-label="Hardware Telemetry Readouts">
-        <div class="telemetry-cell">
-          <span class="telemetry-cell-label">CAPSTAN RPM</span>
-          <span class="telemetry-cell-value">3600 <span style="font-size: 11px; color: var(--color-ash);">IDLE</span></span>
-          <span class="telemetry-cell-sub">OVERRUN ARMED</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-cell-label">LAST DROP</span>
-          <span class="telemetry-cell-value">03:41:09</span>
-          <span class="telemetry-cell-sub">UTC-08 DEAD AIR</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-cell-label">CARRIER STATUS</span>
-          <span class="telemetry-cell-value" style="color: var(--color-rec-red);">SUB-BAND</span>
-          <span class="telemetry-cell-sub">NOISE FLOOR HIGH</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-cell-label">INTERFERENCE</span>
-          <span class="telemetry-cell-value" style="color: var(--color-ghost-cyan);">DETECTED</span>
-          <span class="telemetry-cell-sub">PHANTOM BOOTH MIC</span>
-        </div>
-      </section>
-
-      <!-- Interactive Drift Routes Section (3 Test Broken Links) -->
-      <section class="drift-routes-section" aria-label="Interactive Broken Route Transients">
-        <div class="drift-routes-head">
-          <span>DRIFT ROUTES // TEST MISSING 404 FEEDS</span>
-          <span>3 TRANSIENTS ARMED</span>
+      <!-- Clickable Missing Frequencies (3 Test Broken Links) -->
+      <section class="directory-list-section" aria-label="Missing Frequency Channels">
+        <div class="directory-list-head">
+          <span>MISSING FREQUENCIES // DRIFT CHANNELS</span>
+          <span>HTTP 404 ENFORCED</span>
         </div>
 
-        <!-- Route 1: /late-night/tape-04 -->
-        <a href="/late-night/tape-04" class="drift-route-card">
-          <div class="drift-route-main">
-            <div class="drift-route-title">
-              <span>/late-night/tape-04</span>
-              <span class="drift-route-tag">FREQ 94.4 MHz</span>
+        <!-- 1. /weather/moon -->
+        <a href="/weather/moon" class="frequency-route-card">
+          <div class="frequency-route-main">
+            <div class="frequency-route-title">
+              <span>/weather/moon</span>
+              <span class="frequency-tag">404 NOT FOUND</span>
             </div>
-            <div class="drift-route-desc">
-              Capstan motor overrun &amp; unspooled 1/4-inch reel tone lingering across low registers.
+            <div class="frequency-route-desc">
+              Coastal tide forecasts &amp; lunar cycle telemetry, off-air since the storm.
             </div>
           </div>
-          <div class="drift-route-action">
-            <span>ENGAGE 404 FEED</span>
+          <div class="frequency-route-action">
+            <span>TUNE IN</span>
             <span aria-hidden="true">→</span>
           </div>
         </a>
 
-        <!-- Route 2: /room-b/mic-check -->
-        <a href="/room-b/mic-check" class="drift-route-card">
-          <div class="drift-route-main">
-            <div class="drift-route-title">
-              <span>/room-b/mic-check</span>
-              <span class="drift-route-tag" style="border-color: rgba(127, 208, 255, 0.4); color: var(--color-ghost-cyan);">FREQ 101.3 MHz</span>
+        <!-- 2. /harbour-log/last-ferry -->
+        <a href="/harbour-log/last-ferry" class="frequency-route-card">
+          <div class="frequency-route-main">
+            <div class="frequency-route-title">
+              <span>/harbour-log/last-ferry</span>
+              <span class="frequency-tag phosphor">101.3 MHz DRIFT</span>
             </div>
-            <div class="drift-route-desc">
-              Condenser microphone left hot in an empty sound booth with fluctuating room lamp hum.
+            <div class="frequency-route-desc">
+              Outer island late-run ferry manifest. Signed off at 01:15 AM.
             </div>
           </div>
-          <div class="drift-route-action">
-            <span>ENGAGE 404 FEED</span>
+          <div class="frequency-route-action">
+            <span>TUNE IN</span>
             <span aria-hidden="true">→</span>
           </div>
         </a>
 
-        <!-- Route 3: /signed-off-forever -->
-        <a href="/signed-off-forever" class="drift-route-card">
-          <div class="drift-route-main">
-            <div class="drift-route-title">
-              <span>/signed-off-forever</span>
-              <span class="drift-route-tag">CARRIER DRIFT</span>
+        <!-- 3. /platform-0/midnight -->
+        <a href="/platform-0/midnight" class="frequency-route-card">
+          <div class="frequency-route-main">
+            <div class="frequency-route-title">
+              <span>/platform-0/midnight</span>
+              <span class="frequency-tag">SUB-BAND DRIFT</span>
             </div>
-            <div class="drift-route-desc">
-              Carrier hum decaying past 108.0 MHz with no night-shift engineer on duty at the transmitter.
+            <div class="frequency-route-desc">
+              Terminus signal recorder. Carrier unspooled after midnight lockup.
             </div>
           </div>
-          <div class="drift-route-action">
-            <span>ENGAGE 404 FEED</span>
+          <div class="frequency-route-action">
+            <span>TUNE IN</span>
             <span aria-hidden="true">→</span>
           </div>
         </a>
       </section>
 
-      <!-- Custom Path Launcher Form -->
-      <form class="custom-launcher-form" id="custom-launcher-form">
-        <div class="launcher-input-wrapper">
-          <label for="custom-path-input" class="launcher-prefix">TEST CUSTOM ROUTE: /</label>
-          <input type="text" id="custom-path-input" class="launcher-input" placeholder="e.g. transmitter-shed/afterhours" required />
+      <!-- Custom Broken-URL Input Box -->
+      <form class="custom-scanner-box" id="custom-scanner-form">
+        <div class="scanner-input-group">
+          <label for="custom-path-input" class="scanner-prefix">DIAL CUSTOM ROUTE: /</label>
+          <input type="text" id="custom-path-input" class="scanner-input" placeholder="e.g. lighthouse-watch/tape-07" required />
         </div>
-        <button type="submit" class="launcher-btn">
-          <span>[ TRANSMIT ]</span>
+        <button type="submit" class="scanner-btn">
+          <span>[ SCAN FREQUENCY ]</span>
           <span aria-hidden="true">📡</span>
         </button>
       </form>
 
-      <!-- Chassis Base Plate Footer -->
-      <div style="padding: 0.85rem 1.25rem; background-color: var(--color-chassis-dark); border-top: 1px solid var(--color-bezel); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 10px; color: var(--color-ash);">
-        <div>FOXUS BROADCAST LABS // STANDALONE 404 RECEIVER</div>
-        <div>ZERO TRACKING // HTTP 404 DETERMINISTIC DISPATCH</div>
+      <!-- Chassis Base Footer Plate -->
+      <div style="padding: 0.85rem 1.25rem; background-color: #12090c; border-top: 1px solid var(--color-bezel); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 11px; color: var(--color-muted-dark);">
+        <div>FOXUS-404 BROADCAST ARCHIVE</div>
+        <div>STANDALONE MICRO-SITE // CLOUDFLARE PAGES</div>
       </div>
     </div>
   </main>
 
-  <!-- Shared Receiver Engine for Audio, Canvas & Launcher -->
+  <!-- Root-relative scripts -->
   <script src="/receiver.js"></script>
   <script>
-    // Custom Path Launcher Handler
-    const launcherForm = document.getElementById('custom-launcher-form');
-    const launcherInput = document.getElementById('custom-path-input');
-    if (launcherForm && launcherInput) {
-      launcherForm.addEventListener('submit', (e) => {
+    // Custom Scanner Form Handler
+    const scannerForm = document.getElementById('custom-scanner-form');
+    const scannerInput = document.getElementById('custom-path-input');
+    if (scannerForm && scannerInput) {
+      scannerForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const raw = launcherInput.value.trim().replace(/^\/+/, '');
+        const raw = scannerInput.value.trim().replace(/^\/+/, '');
         if (raw) {
           window.location.href = '/' + encodeURI(raw);
         }
