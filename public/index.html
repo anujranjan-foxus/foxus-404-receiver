@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>STATION DIRECTORY // 404.FOXUS.PRO</title>
-  <meta name="description" content="FOXUS-404 Station Directory. A minimal coastal relay archive and dead air receiver." />
+  <meta name="description" content="FOXUS-404 Radio Desk. When the night operator signed off and left the carrier drifting." />
 
   <!-- Preconnect & Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,7 +25,7 @@
       <div class="callsign-group">
         <span class="station-badge"><span class="badge-dot"></span>FOXUS-404</span>
         <span class="path-separator">//</span>
-        <span class="live-path-readout" id="header-path-readout">STATION DIRECTORY [ROOT 200 OK]</span>
+        <span class="live-path-readout" id="header-path-readout">RADIO DESK [STATION DIRECTORY]</span>
       </div>
       <div class="header-actions">
         <button type="button" class="sound-toggle" id="sound-btn" aria-pressed="false" aria-label="Toggle analog audio receiver monitor">
@@ -36,10 +36,10 @@
     </div>
   </header>
 
-  <!-- MAIN STATION DIRECTORY CONSOLE -->
+  <!-- MAIN ASYMMETRIC EDITORIAL & RADIO-DESK CONSOLE -->
   <main class="console-wrapper">
     <div class="rack-chassis" id="rack-chassis">
-      <!-- Hardware Machine Screws -->
+      <!-- Machine Screws -->
       <div class="screw screw-tl" aria-hidden="true"></div>
       <div class="screw screw-tr" aria-hidden="true"></div>
       <div class="screw screw-bl" aria-hidden="true"></div>
@@ -50,107 +50,159 @@
         <div style="display: flex; align-items: center; gap: 0.65rem;">
           <span class="rec-badge">
             <span class="rec-pulse-dot" aria-hidden="true"></span>
-            STATION ACTIVE
+            CARRIER IDLE
           </span>
           <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-bone);">
-            COASTAL RELAY MK-IV // 404.FOXUS.PRO
+            FOXUS COASTAL RELAY // LAT: 44°38'N · LONG: 124°03'W
           </span>
         </div>
         <div class="chassis-meta">
-          <span>BROADCAST ARCHIVE</span>
+          <span>DESK LOG: 03:41 AM</span>
           <span style="color: var(--color-bezel-subtle);">|</span>
-          <span>FILE 04-A</span>
+          <span>FM 88.0–108.0 MHz</span>
         </div>
       </div>
 
-      <!-- Station Directory Overview -->
-      <section class="directory-hero" aria-label="Station Directory Overview">
-        <h1 class="directory-hero-title">THE LAST TRANSMISSION</h1>
-        <p class="directory-hero-desc">
-          <strong style="color: var(--color-bone); font-family: var(--font-mono);">404.foxus.pro</strong> is an isolated late-night coastal relay station. When a path is requested that does not exist, the server returns an actual HTTP 404 status code, locking the receiver into drifting dead air left behind after the final operator sign-off.
-        </p>
-      </section>
+      <!-- Asymmetric Console Layout -->
+      <div class="radio-desk-console">
+        <!-- LEFT WING: Editorial Dispatch & The Short Story -->
+        <article class="desk-editorial-wing" aria-label="Night Station Sign-Off Dispatch">
+          <div class="editorial-masthead">
+            <div class="editorial-folio">
+              <span>● FILE 04-A</span>
+              <span style="color: var(--color-muted-dark);">/</span>
+              <span>STATION ARCHIVE</span>
+            </div>
+            <div class="editorial-coords">
+              OPERATOR LOGBOOK // FINAL NIGHT SHIFT ENTRY
+            </div>
+          </div>
 
-      <!-- Clickable Missing Frequencies (3 Test Broken Links) -->
-      <section class="directory-list-section" aria-label="Missing Frequency Channels">
-        <div class="directory-list-head">
-          <span>MISSING FREQUENCIES // DRIFT CHANNELS</span>
-          <span>HTTP 404 ENFORCED</span>
-        </div>
+          <div class="editorial-story">
+            <h1 class="editorial-headline">
+              WHEN THE NIGHT STATION WENT QUIET
+            </h1>
 
-        <!-- 1. /weather/moon -->
-        <a href="/weather/moon" class="frequency-route-card">
-          <div class="frequency-route-main">
-            <div class="frequency-route-title">
-              <span>/weather/moon</span>
-              <span class="frequency-tag">404 NOT FOUND</span>
-            </div>
-            <div class="frequency-route-desc">
-              Coastal tide forecasts &amp; lunar cycle telemetry, off-air since the storm.
-            </div>
-          </div>
-          <div class="frequency-route-action">
-            <span>TUNE IN</span>
-            <span aria-hidden="true">→</span>
-          </div>
-        </a>
+            <p class="editorial-lead">
+              The rain had settled into the cedar shakes by two in the morning. Outside the shack, the harbour light swept across the transmission mast every eight seconds, cutting white through sea mist.
+            </p>
 
-        <!-- 2. /harbour-log/last-ferry -->
-        <a href="/harbour-log/last-ferry" class="frequency-route-card">
-          <div class="frequency-route-main">
-            <div class="frequency-route-title">
-              <span>/harbour-log/last-ferry</span>
-              <span class="frequency-tag phosphor">101.3 MHz DRIFT</span>
-            </div>
-            <div class="frequency-route-desc">
-              Outer island late-run ferry manifest. Signed off at 01:15 AM.
-            </div>
-          </div>
-          <div class="frequency-route-action">
-            <span>TUNE IN</span>
-            <span aria-hidden="true">→</span>
-          </div>
-        </a>
+            <div class="editorial-body">
+              <p>
+                For twenty-six years, the transmitter at FOXUS-404 held this stretch of coast together between midnight and dawn. It read barometric drops for the crab fleet, logged late ferry crossings through the narrows, and kept unmodulated carrier tone running through the dark so small craft knew the shore was still there.
+              </p>
 
-        <!-- 3. /platform-0/midnight -->
-        <a href="/platform-0/midnight" class="frequency-route-card">
-          <div class="frequency-route-main">
-            <div class="frequency-route-title">
-              <span>/platform-0/midnight</span>
-              <span class="frequency-tag">SUB-BAND DRIFT</span>
-            </div>
-            <div class="frequency-route-desc">
-              Terminus signal recorder. Carrier unspooled after midnight lockup.
-            </div>
-          </div>
-          <div class="frequency-route-action">
-            <span>TUNE IN</span>
-            <span aria-hidden="true">→</span>
-          </div>
-        </a>
-      </section>
+              <blockquote class="editorial-quote">
+                “At 03:41 AM, I poured the last cup from the thermos, stamped the station log in recording ink, and pulled the master disconnect on the studio audio chain. But the carrier oscillator was left energized—idling against the void.”
+              </blockquote>
 
-      <!-- Custom Broken-URL Input Box -->
-      <form class="custom-scanner-box" id="custom-scanner-form">
-        <div class="scanner-input-group">
-          <label for="custom-path-input" class="scanner-prefix">DIAL CUSTOM ROUTE: /</label>
-          <input type="text" id="custom-path-input" class="scanner-input" placeholder="e.g. lighthouse-watch/tape-07" required />
-        </div>
-        <button type="submit" class="scanner-btn">
-          <span>[ SCAN FREQUENCY ]</span>
-          <span aria-hidden="true">📡</span>
-        </button>
-      </form>
+              <p>
+                No announcers remain behind these microphones. Only room temperature, the faint 60-cycle pulse in the copper ground rods, and the phantom frequencies of routes that signed off forever. When you dial a path that does not exist, the receiver drops into that unmonitored space.
+              </p>
+            </div>
+          </div>
+
+          <!-- Direct Link Back to / -->
+          <div class="desk-anchor-group">
+            <a href="/" class="desk-anchor-btn" id="station-home-link" aria-label="Return to station home root">
+              <div class="desk-anchor-label-group">
+                <span class="desk-anchor-dot" aria-hidden="true"></span>
+                <span>RETURN TO STATION HOME [ / ]</span>
+              </div>
+              <span class="desk-anchor-code">ACTIVE ROOT</span>
+            </a>
+            <div class="desk-status-stamp">
+              <span>STATION SHACK: LOCKED</span>
+              <span>DAWN RELIEF: NONE SCHEDULED</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT WING: Radio-Desk Channel Slips -->
+        <aside class="desk-channels-wing" aria-label="Unresolved Channel Slips">
+          <div class="desk-channels-header">
+            <span class="desk-channels-title">UNRESOLVED FREQUENCY SLIPS</span>
+            <span class="desk-channels-badge">3 TRANSIENTS</span>
+          </div>
+
+          <div class="desk-slips-stack">
+            <!-- Channel Slip 1: /weather/moon -->
+            <a href="/weather/moon" class="desk-channel-slip">
+              <div class="slip-meta-row">
+                <span class="slip-freq-pip">89.2 MHz DRIFT</span>
+                <span class="slip-tag">TIDE SENSORS</span>
+              </div>
+              <div class="slip-route-title">/weather/moon</div>
+              <div class="slip-desc">
+                Barometric tide forecasts and lunar telemetry. The offshore sensor cable parted during the November gale.
+              </div>
+              <div class="slip-action-cue">
+                <span>ENGAGE RECEIVER</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </a>
+
+            <!-- Channel Slip 2: /harbour-log/last-ferry (Phosphor accent) -->
+            <a href="/harbour-log/last-ferry" class="desk-channel-slip phosphor-accent">
+              <div class="slip-meta-row">
+                <span class="slip-freq-pip">101.3 MHz PHOSPHOR</span>
+                <span class="slip-tag">FINAL DOCK</span>
+              </div>
+              <div class="slip-route-title">/harbour-log/last-ferry</div>
+              <div class="slip-desc">
+                Outer island late-run ferry manifest. The skipper secured the lines at 01:15 AM and shut down the bridge.
+              </div>
+              <div class="slip-action-cue">
+                <span>ENGAGE RECEIVER</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </a>
+
+            <!-- Channel Slip 3: /platform-0/midnight (Ink red accent) -->
+            <a href="/platform-0/midnight" class="desk-channel-slip ink-accent">
+              <div class="slip-meta-row">
+                <span class="slip-freq-pip">94.4 MHz CARRIER</span>
+                <span class="slip-tag">ACOUSTIC LOG</span>
+              </div>
+              <div class="slip-route-title">/platform-0/midnight</div>
+              <div class="slip-desc">
+                Terminus rail transducer. Suspended microphone left hot above empty sleepers after the night mail cleared.
+              </div>
+              <div class="slip-action-cue">
+                <span>ENGAGE RECEIVER</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Custom Frequency Route Scanner -->
+          <form class="desk-scanner-form" id="custom-scanner-form">
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.08em;">
+              MANUAL FREQUENCY SCANNER
+            </div>
+            <div class="desk-scanner-row">
+              <div class="desk-scanner-group">
+                <span class="desk-scanner-prefix">DIAL: /</span>
+                <input type="text" id="custom-path-input" class="desk-scanner-input" placeholder="e.g. lighthouse-watch/tape-04" required autocomplete="off" />
+              </div>
+              <button type="submit" class="desk-scanner-btn">
+                <span>SCAN</span>
+                <span aria-hidden="true">📡</span>
+              </button>
+            </div>
+          </form>
+        </aside>
+      </div>
 
       <!-- Chassis Base Footer Plate -->
-      <div style="padding: 0.85rem 1.25rem; background-color: #12090c; border-top: 1px solid var(--color-bezel); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 11px; color: var(--color-muted-dark);">
-        <div>FOXUS-404 BROADCAST ARCHIVE</div>
-        <div>STANDALONE MICRO-SITE // CLOUDFLARE PAGES</div>
+      <div style="padding: 0.85rem 1.25rem; background-color: #0e0709; border-top: 1px solid var(--color-bezel); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 11px; color: var(--color-muted-dark);">
+        <div>FOXUS-404 RADIO DESK // STANDALONE TRANSMITTER NODE</div>
+        <div>FILE 04-A: "THE LAST TRANSMISSION"</div>
       </div>
     </div>
   </main>
 
-  <!-- Root-relative scripts -->
+  <!-- Root-relative scripts (untouched) -->
   <script src="/receiver.js"></script>
   <script>
     // Custom Scanner Form Handler
